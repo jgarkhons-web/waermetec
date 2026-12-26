@@ -161,6 +161,7 @@ h2{font-size:clamp(34px,5.4vw,84px);max-width:16ch}
 address{font-style:normal}
 
 .fuss{position:relative;background:var(--nacht);color:rgba(255,255,255,.85);padding:28px var(--rand);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:16px}
+.kontakt-daten a,.fuss a{display:inline-block;padding-block:12px;margin-block:-12px} /* Tippfläche am Handy */
 
 @media (max-width:820px){
   .menue-knopf{display:grid;gap:7px;width:48px;height:48px;place-content:center;background:none;border:0;cursor:pointer;z-index:31;position:relative}
