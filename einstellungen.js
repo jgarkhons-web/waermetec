@@ -6,6 +6,9 @@ window.WAERMETEC = {
   // Place-ID des Google-Eintrags (beginnt mit „ChIJ“). Damit öffnet „Bewertung schreiben“ direkt das Sterne-Fenster.
   placeId: '',
 
+  // Nummer für WhatsApp ohne + und Leerzeichen. Leer lassen, wenn der Betrieb kein WhatsApp nutzt.
+  whatsapp: '4915773613835',
+
   tiktok: 'https://www.tiktok.com/@denizbikek',
   instagram: '',
 };

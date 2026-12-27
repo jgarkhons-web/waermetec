@@ -14,7 +14,7 @@
 <header class="kopf">
   <a class="marke" href="#main" aria-label="Wärmetec, zum Seitenanfang"><img src="assets/img/logo.png" width="555" height="144" alt="Wärmetec: Heizung, Sanitär, Lüftung, erneuerbare Energie"></a>
   <nav id="navi" aria-label="Hauptnavigation">
-    <a href="#leistungen">Leistungen</a><a href="#bewertungen">Bewertungen</a><a href="#betrieb">Betrieb</a><a href="#kontakt">Kontakt</a>
+    <a href="#leistungen">Leistungen</a><a href="#anfrage">Anfrage</a><a href="#bewertungen">Bewertungen</a><a href="#betrieb">Betrieb</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a>
   </nav>
   <a class="kopf-ruf" href="tel:+4915773613835">0157 736 138 35</a>
   <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="navi">Menü</button>
@@ -28,7 +28,7 @@
       <div class="tafel auftakt an" data-von="-1" data-bis=".07">
         <h1 id="titel">Wir kennen Ihre Heizung von innen.</h1>
         <p>Wärmetec aus Hasbergen baut Heizungen, Bäder und Lüftungen ein und wartet sie. Für Osnabrück und Umgebung.</p>
-        <a class="knopf" href="tel:+4915773613835">Jetzt anrufen</a>
+        <div class="paar"><a class="knopf" href="tel:+4915773613835">Jetzt anrufen</a><a class="knopf weiss" href="#anfrage">Nachricht schreiben</a></div>
       </div>
       <div class="tafel unten" data-von=".275" data-bis=".365">
         <h2>Jedes Teil muss passen</h2>
@@ -60,17 +60,53 @@
       <p>Wir sehen uns zuerst Ihr Zuhause an. Dann wissen wir, welche Anlage zu Ihrem Verbrauch passt, und beraten Sie auch zu Fördermöglichkeiten.</p>
     </div>
     <div class="feld">
-      <article class="werk w1"><div class="bild"><img src="assets/img/heizung.webp" width="1600" height="900" loading="lazy" alt="Blick in eine geöffnete Therme mit Kupferrohren, Pumpe und Plattenwärmetauscher"></div>
-        <h3>Heizung</h3><p>Gasheizung, Gas-Brennwerttherme oder Kraft-Wärme-Kopplung, auf Wunsch mit erneuerbarer Energie.</p></article>
-      <article class="werk w2"><div class="bild"><img src="assets/img/verteiler.webp" width="1000" height="1250" loading="lazy" alt="Heizkreisverteiler aus Edelstahl mit acht Fußbodenheizkreisen"></div>
-        <h3>Fußbodenheizung</h3><p>Wir beraten Sie, ob sie zu Ihrem Haus passt, und stimmen sie auf die Heizung ab.</p></article>
-      <article class="werk w3"><div class="bild"><img src="assets/img/armatur.webp" width="1000" height="1250" loading="lazy" alt="Verchromte Armatur über einem weißen Aufsatzbecken vor dunkelgrünen Fliesen"></div>
-        <h3>Bad und Sanitär</h3><p>Von der Wasserleitung bis zum fertigen Bad, auch altersgerecht umgebaut. Ihre Gasleitung prüfen wir ebenfalls.</p></article>
-      <article class="werk w4"><div class="bild"><img src="assets/img/lueftung.webp" width="1000" height="1250" loading="lazy" alt="Zwei Lüftungsrohre aus verzinktem Blech mit Bogen"></div>
-        <h3>Lüftung</h3><p>Frische Luft bei geschlossenem Fenster, mit Pollenfilter und leiser Technik. Für das ganze Haus oder einzelne Räume.</p></article>
-      <article class="werk w5"><div class="bild"><img src="assets/img/manometer.webp" width="1000" height="1250" loading="lazy" alt="Manometer an einer Kupferleitung, der Zeiger steht bei 1,5 bar"></div>
-        <h3>Wartung und Notfall</h3><p>Eine gewartete Anlage läuft länger und fällt seltener aus. Und wenn doch etwas ist, rufen Sie uns an.</p></article>
+      <article class="werk w1"><div class="bild"><img src="assets/foto/hilfe.webp" width="1600" height="1040" loading="lazy" alt="Installateur schließt den Abfluss unter einem Waschbecken an"></div>
+        <h3>Wartung und Reparatur</h3><p>Die Heizung bleibt kalt oder es tropft? Rufen Sie an. Wir reparieren und warten auch danach.</p>
+        <details><summary>Mehr dazu</summary><p>Heizung und Lüftung laufen rund um die Uhr, das belastet das Material. Mit regelmäßiger Wartung halten sie deutlich länger.</p><p>Hilfreich am Telefon: Hersteller und Typ des Geräts, die Fehlermeldung in der Anzeige und seit wann das Problem besteht.</p></details>
+        <a class="anfragen" href="#anfrage" data-thema="Etwas ist kaputt">Dazu anfragen</a></article>
+      <article class="werk w2"><div class="bild"><img src="assets/foto/bad.webp" width="1000" height="1300" loading="lazy" alt="Dunkel gefliestes Bad mit frei stehender Wanne und bodengleicher Dusche"></div>
+        <h3>Bad</h3><p>Vom ersten Blick ins alte Bad bis zur fertigen Dusche.</p>
+        <details><summary>Mehr dazu</summary><p>Auf Wunsch bauen wir Ihr Bad altersgerecht um.</p><p>Zur Anfrage helfen uns zwei, drei Fotos vom jetzigen Bad und die ungefähren Maße.</p></details>
+        <a class="anfragen" href="#anfrage" data-thema="Bad und Wasser" data-was="Neues Bad">Dazu anfragen</a></article>
+      <article class="werk w3"><div class="bild"><img src="assets/foto/rohre.webp" width="1500" height="855" loading="lazy" alt="Graue Rohrleitungen mit Flanschen und Absperrung vor einer Backsteinwand"></div>
+        <h3>Heizung und Gasleitung</h3><p>Gasheizung, Gas-Brennwerttherme oder Kraft-Wärme-Kopplung, auf Wunsch mit erneuerbarer Energie. Gasleitungen prüfen wir auch.</p>
+        <details><summary>Mehr dazu</summary><p>Wir sehen uns Ihr Zuhause vorher genau an, damit die Anlage zu Ihrem Verbrauch passt.</p><p>Zu Technik, Ausführung und Fördermöglichkeiten beraten wir Sie gleich mit.</p></details>
+        <a class="anfragen" href="#anfrage" data-thema="Heizung">Dazu anfragen</a></article>
+      <article class="werk w4"><div class="bild"><img src="assets/foto/boden.webp" width="1500" height="938" loading="lazy" alt="Offene Küche mit durchgehendem Holzboden"></div>
+        <h3>Fußbodenheizung</h3><p>Warme Füße ohne Heizkörper im Raum. Ob das zu Ihrem Haus passt, klären wir vor Ort.</p>
+        <details><summary>Mehr dazu</summary><p>Entscheidend sind der Bodenaufbau, der Bodenbelag und die Heizung, die Sie schon haben. Alles drei stimmen wir aufeinander ab.</p></details>
+        <a class="anfragen" href="#anfrage" data-thema="Heizung" data-was="Fußbodenheizung">Dazu anfragen</a></article>
+      <article class="werk w5"><div class="bild"><img src="assets/foto/wasser.webp" width="1000" height="1300" loading="lazy" alt="Hand öffnet einen Wasserhahn, Wasser spritzt aus einem vollen Glas"></div>
+        <h3>Wasser im Haus</h3><p>Leitungen, Armaturen und Anschlüsse, vom Keller bis zum Hahn.</p>
+        <details><summary>Mehr dazu</summary><p>Wir arbeiten im Einfamilienhaus genauso wie in gewerblichen Gebäuden.</p></details>
+        <a class="anfragen" href="#anfrage" data-thema="Bad und Wasser" data-was="Armatur oder Leitung">Dazu anfragen</a></article>
+      <article class="werk w6"><div class="bild"><img src="assets/foto/wohnraum.webp" width="1600" height="960" loading="lazy" alt="Heller, hoher Wohnraum mit Galerie und großen Fenstern"></div>
+        <h3>Lüftung</h3><p>Frische Luft bei geschlossenem Fenster, mit Pollenfilter und leiser Technik.</p>
+        <details><summary>Mehr dazu</summary><p>Ein gekipptes Fenster reicht oft nicht: Die Temperatur schwankt, die Heizkosten steigen, und im schlimmsten Fall droht Schimmel.</p><p>Es gibt zentrale Anlagen für das ganze Haus und Lösungen für einzelne Räume. Beide gleichen Wärmeverluste aus.</p></details>
+        <a class="anfragen" href="#anfrage" data-thema="Lüftung">Dazu anfragen</a></article>
     </div>
+    <p class="symbol">Symbolfotos. Bilder von unseren eigenen Baustellen folgen.</p>
+  </section>
+
+  <section id="anfrage" class="anfrage" aria-labelledby="h-anfrage">
+    <div class="anfrage-text">
+      <h2 id="h-anfrage">Worum geht es bei Ihnen?</h2>
+      <p>Ein paar Klicks, dann ist Ihre Nachricht fertig. Sie schicken sie per WhatsApp oder E-Mail ab.</p>
+      <p>Lieber gleich sprechen? <a class="fest" href="tel:+4915773613835">0157 736 138 35</a></p>
+    </div>
+    <form id="anfrage-form" novalidate hidden>
+      <div class="balken" aria-hidden="true"><i></i></div><p class="stand-zahl"></p>
+      <p class="eilig" hidden>Bei einem Ausfall sind Sie am Telefon schneller: <a class="fest" href="tel:+4915773613835">0157 736 138 35</a>. Bei Gasgeruch zuerst raus aus dem Haus und dann die 112 anrufen.</p>
+      <div class="schritt"><h3 tabindex="-1">Was brauchen Sie?</h3><div class="tasten thema"></div></div>
+      <div class="schritt" hidden><h3 tabindex="-1">Was genau?</h3><div class="tasten was"></div></div>
+      <div class="schritt" hidden><h3 tabindex="-1">Wo und wann?</h3><p id="f-haus">Gebäude</p><div class="tasten haus" role="group" aria-labelledby="f-haus"></div><p id="f-wann">Zeitpunkt</p><div class="tasten wann" role="group" aria-labelledby="f-wann"></div></div>
+      <div class="schritt" hidden><h3 tabindex="-1">Wie erreichen wir Sie?</h3><p class="auswahl"></p>
+        <label>Name<input name="name" autocomplete="name" required></label><label>Telefon oder E-Mail<input name="erreichbar" required></label><label class="breit">Straße und Ort (freiwillig)<input name="ort" autocomplete="street-address"></label><label class="breit">Ihre Nachricht (freiwillig)<textarea name="text" rows="4"></textarea></label>
+        <div class="senden"><button class="knopf per-wa" name="weg" value="wa">Mit WhatsApp senden</button><button class="knopf hell" name="weg" value="mail">Als E-Mail senden</button></div>
+        <p class="klein">Fotos können Sie in WhatsApp oder der E-Mail direkt anhängen. Diese Website speichert Ihre Angaben nicht. <a href="datenschutz.html#anfrage">Datenschutz</a></p></div>
+      <p class="hinweis" role="status"></p><button type="button" class="zurueck" hidden>Zurück</button>
+    </form>
+    <p id="anfrage-ohne">Schreiben Sie uns an <a href="mailto:info@waermetec.com">info@waermetec.com</a>.</p>
   </section>
 
   <section id="bewertungen" class="bewertungen" aria-labelledby="h-bewertungen">
@@ -109,17 +145,28 @@
       <p class="soziales" hidden></p>
     </div>
     <ol class="ablauf" aria-label="So läuft es ab">
-      <li><h3>Anrufen</h3><p>Oder eine E-Mail schreiben. Sagen Sie kurz, worum es geht.</p></li>
+      <li><h3>Melden</h3><p>Rufen Sie an oder <a href="#anfrage">klicken Sie Ihre Anfrage zusammen</a>.</p></li>
       <li><h3>Ansehen</h3><p>Wir kommen vorbei, prüfen die Gegebenheiten und beraten Sie.</p></li>
       <li><h3>Einbauen</h3><p>Zum zugesagten Termin. Die Wartung übernehmen wir auch danach.</p></li>
     </ol>
+  </section>
+
+  <section id="fragen" class="fragen" aria-labelledby="h-fragen">
+    <h2 id="h-fragen">Häufige Fragen</h2>
+    <div><details><summary>In welchen Orten arbeiten Sie?</summary><p>Wir sitzen in Hasbergen und arbeiten in Osnabrück und Umgebung. Unsicher, ob wir zu Ihnen kommen? Rufen Sie kurz an.</p></details>
+<details><summary>Arbeiten Sie auch für Betriebe?</summary><p>Ja, in gewerblichen Gebäuden genauso wie in Privathaushalten.</p></details>
+<details><summary>Was kostet eine neue Heizung?</summary><p>Das hängt vom Haus, vom Verbrauch und von der vorhandenen Anlage ab. Deshalb sehen wir uns alles vor Ort an, bevor wir über Preise sprechen. Dabei geht es auch um Fördermöglichkeiten.</p></details>
+<details><summary>Meine Heizung bleibt kalt. Was kann ich selbst prüfen?</summary><p>Sehen Sie nach, ob das Gerät Strom hat und ob in der Anzeige eine Fehlermeldung steht. Prüfen Sie auch den Wasserdruck am Manometer, der richtige Wert steht in der Anleitung. Hilft das nicht, rufen Sie uns an und nennen Sie die Meldung.</p></details>
+<details><summary>Was mache ich bei Gasgeruch?</summary><p>Kein Licht und keine Klingel betätigen, keine Flamme. Fenster öffnen, wenn es gefahrlos geht, das Haus verlassen und andere warnen. Erst draußen die 112 oder Ihren Gasnetzbetreiber anrufen.</p></details>
+<details><summary>Reicht es nicht, ein Fenster zu kippen?</summary><p>Meist nicht. Die Räume kühlen aus, die Heizkosten steigen, und Feuchtigkeit bleibt trotzdem oft im Haus. Eine Lüftungsanlage tauscht die Luft gleichmäßig aus.</p></details>
+</div>
   </section>
 
   <section id="kontakt" class="kontakt" aria-labelledby="h-kontakt">
     <div class="kontakt-ruf">
       <h2 id="h-kontakt">Rufen Sie uns an</h2>
       <a class="nummer" href="tel:+4915773613835">0157 736 138 35</a>
-      <a class="mail" href="mailto:info@waermetec.com">info@waermetec.com</a>
+      <div class="wege"><a data-wa target="_blank" rel="noopener" hidden>WhatsApp schreiben</a><a href="mailto:info@waermetec.com">info@waermetec.com</a><a href="#anfrage">Anfrage zusammenklicken</a></div>
     </div>
     <div class="ort">
       <a class="karte" href="https://www.google.com/maps/dir/?api=1&amp;destination=W%C3%A4rmetec%2C%20Feldstra%C3%9Fe%2010%2C%2049205%20Hasbergen" target="_blank" rel="noopener" aria-label="Route zu Wärmetec in Google Maps öffnen"><img src="assets/img/karte.svg" width="1400" height="800" loading="lazy" alt="Karte von Hasbergen mit markiertem Standort Feldstraße 10"></a>
@@ -137,8 +184,8 @@
   <p>Wärmetec, Feldstraße 10, 49205 Hasbergen</p>
   <p><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="lizenzen.html">Lizenzen</a></p>
 <p style="flex-basis:100%;width:100%;grid-column:1/-1;margin:0;font-size:14px">Entwurf von JAGA Global, noch nicht freigegeben</p></footer>
-<nav class="daumen" aria-label="Schnellkontakt"><a href="tel:+4915773613835">Anrufen</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=W%C3%A4rmetec%2C%20Feldstra%C3%9Fe%2010%2C%2049205%20Hasbergen" target="_blank" rel="noopener">Route</a></nav>
+<nav class="daumen" aria-label="Schnellkontakt"><a href="tel:+4915773613835">Anrufen</a><a href="#anfrage">Anfrage</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=W%C3%A4rmetec%2C%20Feldstra%C3%9Fe%2010%2C%2049205%20Hasbergen" target="_blank" rel="noopener">Route</a></nav>
 
-<script src="einstellungen.js"></script><script src="main.js"></script><script src="bewertungen.js"></script>
+<script src="einstellungen.js"></script><script src="main.js"></script><script src="bewertungen.js"></script><script src="anfrage.js"></script>
 </body>
 </html>
