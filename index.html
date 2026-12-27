@@ -2,166 +2,134 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wärmetec · Heizung, Sanitär und Lüftung in Hasbergen bei Osnabrück</title>
-<meta name="description" content="Wärmetec in Hasbergen: Heizung, Sanitär, Bad, Lüftung und erneuerbare Energie für Privathaushalte und Gewerbe in Osnabrück und Umgebung. Beratung, Einbau, Wartung.">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="wow.css">
+<title>Wärmetec Hasbergen: Heizung, Bad und Lüftung bei Osnabrück</title>
+<meta name="description" content="Wärmetec aus Hasbergen baut Heizungen, Bäder und Lüftungen ein und wartet sie. Für Privathaushalte und Gewerbe in Osnabrück und Umgebung. Telefon 0157 736 138 35.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HVACBusiness","name":"Wärmetec","founder":{"@type":"Person","name":"Deniz Bilek"},"telephone":"+4915773613835","email":"info@waermetec.com","url":"https://waermetec.com/","address":{"@type":"PostalAddress","streetAddress":"Feldstraße 10","postalCode":"49205","addressLocality":"Hasbergen","addressCountry":"DE"},"areaServed":"Osnabrück und Umgebung"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
-<div id="intro" aria-hidden="true"><p class="intro-name"><span>Wärme</span>tec</p><div class="saeule"></div></div>
-<div class="messpunkt" aria-hidden="true"></div>
 
 <header class="kopf">
-  <a class="marke" href="#main" aria-label="Wärmetec – zum Seitenanfang"><img src="assets/img/logo.png" width="555" height="144" alt="Wärmetec – Heizung, Sanitär, Lüftung, erneuerbare Energie"></a>
-  <button class="menue-knopf" aria-label="Menü" aria-expanded="false" aria-controls="navi"><span></span><span></span></button>
+  <a class="marke" href="#main" aria-label="Wärmetec, zum Seitenanfang"><img src="assets/img/logo.png" width="555" height="144" alt="Wärmetec: Heizung, Sanitär, Lüftung, erneuerbare Energie"></a>
   <nav id="navi" aria-label="Hauptnavigation">
-    <a href="#leistungen">Leistungen</a><a href="#betrieb">Betrieb</a><a href="#ablauf">Ablauf</a><a href="#kontakt">Kontakt</a>
+    <a href="#leistungen">Leistungen</a><a href="#bewertungen">Bewertungen</a><a href="#betrieb">Betrieb</a><a href="#kontakt">Kontakt</a>
   </nav>
+  <a class="kopf-ruf" href="tel:+4915773613835">0157 736 138 35</a>
+  <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="navi">Menü</button>
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="titel">
-    <canvas class="shader" aria-hidden="true"></canvas>
-
-    <div class="regler">
-      <svg viewBox="0 0 400 400" aria-hidden="true">
-        <g class="striche"></g>
-        <circle class="bahn" cx="200" cy="200" r="150" pathLength="360" stroke-dasharray="270 360"/>
-        <circle class="bogen" cx="200" cy="200" r="150" pathLength="360" stroke-dasharray="135 360"/>
-        <g class="griff"><circle cx="350" cy="200" r="13"/></g>
-      </svg>
-      <div class="anzeige">
-        <p class="grad"><output id="grad" for="thermostat">21,0</output><span>°C</span></p>
-        <p class="lage" id="lage">Wohlfühltemperatur</p>
+  <section class="fahrt" aria-labelledby="titel">
+    <div class="buehne">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/film/h00.webp"><img class="stand" src="assets/film/q00.webp" width="1600" height="900" fetchpriority="high" alt="Weiße Brennwerttherme an einer verputzten Wand im Fensterlicht. Beim Scrollen hebt sich die Haube ab und die Technik im Inneren wird sichtbar."></picture>
+      <canvas aria-hidden="true"></canvas>
+      <div class="tafel auftakt" data-von="-1" data-bis=".13">
+        <h1 id="titel">Wir kennen Ihre Heizung von innen.</h1>
+        <p>Wärmetec aus Hasbergen baut Heizungen, Bäder und Lüftungen ein und wartet sie. Für Osnabrück und Umgebung.</p>
+        <a class="knopf" href="tel:+4915773613835">Jetzt anrufen</a>
       </div>
-      <label class="nur-vorlesen" for="thermostat">Thermostat drehen: ändert nur die Farben dieser Seite</label>
-      <input id="thermostat" type="range" min="16" max="26" step="0.5" value="21">
-      <p class="dreh-hinweis" aria-hidden="true">Drehen Sie am Thermostat</p>
-    </div>
-
-    <div class="hero-text">
-      <p>Wärmetec ist ein Familienunternehmen aus Hasbergen bei Osnabrück. Wir beraten, bauen ein und warten: Heizung, Bad und Lüftung, im Privathaushalt wie im Gewerbe.</p>
-      <a class="schalter" href="tel:+4915773613835"><i aria-hidden="true"></i>0157 736 138 35 anrufen</a>
-    </div>
-
-    <h1 id="titel">Wir bringen Ihr Zuhause auf Temperatur</h1>
-  </section>
-
-  <section class="film" aria-labelledby="h-film">
-    <div class="film-buehne">
-      <canvas class="film-bild" role="img" aria-label="Ein weißer Röhrenheizkörper an einer dunkelblauen Wand wird von links nach rechts orange und warm"></canvas>
-      <div class="film-text">
-        <h2 id="h-film">So wird aus kalt warm</h2>
-        <ol>
-          <li>Ausführliche Beratung und erstklassiger Kundendienst</li>
-          <li>Vom Privathaushalt bis zum gewerblichen Gebäude</li>
-          <li>Installation, Wartung oder Notfall: Auf uns können Sie zählen</li>
-        </ol>
+      <div class="tafel" data-von=".34" data-bis=".55">
+        <h2>Hier entsteht die Wärme</h2>
+        <p>Hinter dem Deckel sitzen Brenner und Wärmetauscher. Setzen sich dort Ablagerungen fest, braucht die Heizung mehr Gas für dieselbe Wärme.</p>
       </div>
-      <p class="film-mess" aria-hidden="true"><span id="film-grad">12</span> °C<small>Oberfläche</small></p>
+      <div class="tafel" data-von=".62" data-bis=".82">
+        <h2>Hier geht sie ins Haus</h2>
+        <p>Die Pumpe schickt das Heizwasser zu den Heizkörpern. Der Block daneben, der Plattenwärmetauscher, macht das Wasser für die Dusche warm.</p>
+      </div>
+      <div class="tafel" data-von=".91" data-bis="2">
+        <h2>Sie drehen nur am Regler</h2>
+        <p>Um den Rest kümmern wir uns: Einbau, Wartung und Hilfe, wenn etwas ausfällt.</p>
+      </div>
     </div>
   </section>
-
-  <div class="band" aria-hidden="true"><p><span>Heizung</span><span>Sanitär</span><span>Lüftung</span><span>Erneuerbare Energie</span><span>Heizung</span><span>Sanitär</span><span>Lüftung</span><span>Erneuerbare Energie</span></p></div>
 
   <section id="leistungen" class="leistungen" aria-labelledby="h-leistungen">
-    <h2 id="h-leistungen">Vom Heizkessel bis zum Wasserhahn</h2>
-    <p class="einstieg">In unserem Team arbeiten ausschließlich Spezialisten. Vom Klempner über den Flaschner bis zum Gas-Wasser-Installateur decken wir alles ab: eine neue Lüftungsanlage einbauen, eine Gasleitung prüfen oder ein Bad altersgerecht umbauen.</p>
-    <ol class="rohre">
-      <li class="vorlauf">
-        <span class="rohr" aria-hidden="true"></span>
-        <figure class="bild"><div class="zug"><img class="echt" src="assets/img/heizung.jpg" width="1200" height="1800" loading="lazy" alt="Weiße Brennwerttherme an der Wand, darunter Kupferrohre mit rotem, gelbem und blauem Absperrhahn, daneben ein rotes Ausdehnungsgefäß"><img class="waerme" src="assets/img/heizung-waerme.jpg" width="1200" height="1800" loading="lazy" alt="" aria-hidden="true"></div><figcaption aria-hidden="true">Wärmebild</figcaption></figure>
-        <div class="text">
-          <h3>Heizung</h3>
-          <p>Eine moderne Heizanlage spart Energie, bringt mehr Komfort und wertet Ihr Haus auf. Wir bauen Gasheizungen, Gas-Brennwertthermen und Kraft-Wärme-Kopplung ein und heizen auch mit regenerativer Energie.</p>
-          <p>Damit auch der Boden warm ist, beraten wir Sie auf Wunsch zur Fußbodenheizung. Vorher sehen wir uns Ihr Zuhause genau an, damit die Anlage zu Ihrem Verbrauch passt und Preis und Leistung stimmen.</p>
-        </div>
-      </li>
-      <li class="ruecklauf">
-        <span class="rohr" aria-hidden="true"></span>
-        <figure class="bild"><div class="zug"><img class="echt" src="assets/img/bad.jpg" width="1200" height="1800" loading="lazy" alt="Waschtisch mit Aufsatzbecken und Chromarmatur, runder Spiegel, daneben ein verchromter Handtuchheizkörper mit Handtuch"><img class="waerme" src="assets/img/bad-waerme.jpg" width="1200" height="1800" loading="lazy" alt="" aria-hidden="true"></div><figcaption aria-hidden="true">Wärmebild</figcaption></figure>
-        <div class="text">
-          <h3>Sanitär und Bad</h3>
-          <p>Für Bad und Hausinstallation sind wir Ihr Partner: von der Wasserleitung bis zum fertigen Bad, auf Wunsch altersgerecht umgebaut. Auch Ihre Gasleitung prüfen wir.</p>
-        </div>
-      </li>
-      <li class="vorlauf">
-        <span class="rohr" aria-hidden="true"></span>
-        <figure class="bild luft"><canvas class="luftstrom" aria-hidden="true"></canvas><figcaption aria-hidden="true">Kalte Luft rein, warme Luft bleibt</figcaption></figure>
-        <div class="text">
-          <h3>Lüftung und Klima</h3>
-          <p>Ein Fenster auf Kipp reicht meist nicht: Die Temperatur schwankt, die Heizkosten steigen, im schlimmsten Fall droht Schimmel. Eine kontrollierte Be- und Entlüftung hält Temperatur, Luftfeuchtigkeit und Luftqualität gleichmäßig, egal wie kalt es draußen ist.</p>
-          <p>Die Technik ist schallgedämmt und gleicht Wärmeverluste aus. Pollenfilter halten reizende Partikel draußen, das hilft Allergikern. Sie wählen zwischen einer zentralen Anlage für alle Räume und Lösungen für einzelne Bereiche.</p>
-        </div>
-      </li>
-      <li class="ruecklauf">
-        <span class="rohr" aria-hidden="true"></span>
-        <figure class="bild"><div class="zug"><img class="echt" src="assets/img/kundendienst.jpg" width="1331" height="1800" loading="lazy" alt="Handwerker in blauer Arbeitskleidung montiert Solartechnik auf einem Dach"><img class="waerme" src="assets/img/kundendienst-waerme.jpg" width="1331" height="1800" loading="lazy" alt="" aria-hidden="true"></div><figcaption aria-hidden="true">Wärmebild</figcaption></figure>
-        <div class="text">
-          <h3>Wartung und Kundendienst</h3>
-          <p>Ihre Anlagen arbeiten rund um die Uhr für warmes Wasser und frische Luft. Der Dauerbetrieb belastet das Material. Mit regelmäßiger Wartung und guter Pflege funktionieren sie über lange Zeit und halten deutlich länger.</p>
-          <p>Ob Installation, Wartung oder Notfall: Auf uns können Sie zählen.</p>
-        </div>
-      </li>
-    </ol>
+    <div class="vorspann">
+      <h2 id="h-leistungen">Vom Heizkessel bis zum Wasserhahn</h2>
+      <p>Wir sehen uns zuerst Ihr Zuhause an. Dann wissen wir, welche Anlage zu Ihrem Verbrauch passt, und beraten Sie auch zu Fördermöglichkeiten.</p>
+    </div>
+    <div class="feld">
+      <article class="werk w1"><div class="bild"><img src="assets/img/heizung.webp" width="1600" height="900" loading="lazy" alt="Blick in eine geöffnete Therme mit Kupferrohren, Pumpe und Plattenwärmetauscher"></div>
+        <h3>Heizung</h3><p>Gasheizung, Gas-Brennwerttherme oder Kraft-Wärme-Kopplung, auf Wunsch mit erneuerbarer Energie.</p></article>
+      <article class="werk w2"><div class="bild"><img src="assets/img/verteiler.webp" width="1000" height="1250" loading="lazy" alt="Heizkreisverteiler aus Edelstahl mit acht Fußbodenheizkreisen"></div>
+        <h3>Fußbodenheizung</h3><p>Wir beraten Sie, ob sie zu Ihrem Haus passt, und stimmen sie auf die Heizung ab.</p></article>
+      <article class="werk w3"><div class="bild"><img src="assets/img/armatur.webp" width="1000" height="1250" loading="lazy" alt="Verchromte Armatur über einem weißen Aufsatzbecken vor dunkelgrünen Fliesen"></div>
+        <h3>Bad und Sanitär</h3><p>Von der Wasserleitung bis zum fertigen Bad, auch altersgerecht umgebaut. Ihre Gasleitung prüfen wir ebenfalls.</p></article>
+      <article class="werk w4"><div class="bild"><img src="assets/img/lueftung.webp" width="1000" height="1250" loading="lazy" alt="Zwei Lüftungsrohre aus verzinktem Blech mit Bogen"></div>
+        <h3>Lüftung</h3><p>Frische Luft bei geschlossenem Fenster, mit Pollenfilter und leiser Technik. Für das ganze Haus oder einzelne Räume.</p></article>
+      <article class="werk w5"><div class="bild"><img src="assets/img/manometer.webp" width="1000" height="1250" loading="lazy" alt="Manometer an einer Kupferleitung, der Zeiger steht bei 1,5 bar"></div>
+        <h3>Wartung und Notfall</h3><p>Eine gewartete Anlage läuft länger und fällt seltener aus. Und wenn doch etwas ist, rufen Sie uns an.</p></article>
+    </div>
   </section>
 
-  <section class="sonne" aria-labelledby="h-sonne">
-    <div class="sonne-bild"><img src="assets/img/solar.jpg" width="1800" height="1090" loading="lazy" alt="Solarmodule auf einem Feld bei Sonnenuntergang"></div>
-    <div class="sonne-text">
-      <h2 id="h-sonne">Langfristig Energie und Kosten sparen</h2>
-      <p>Wir beraten Sie zu Ausführung, Technik und Fördermöglichkeiten, auch bei erneuerbarer Energie.</p>
+  <section id="bewertungen" class="bewertungen" aria-labelledby="h-bewertungen">
+    <div class="bew-kopf">
+      <div>
+        <h2 id="h-bewertungen">Das sagen Kunden über uns</h2>
+        <p class="bew-lage" id="bew-lage">Alle Bewertungen stehen offen bei Google. Lesen Sie nach, wie andere uns erlebt haben.</p>
+      </div>
+      <div class="note" id="note" hidden>
+        <strong id="note-zahl"></strong>
+        <div><span class="sterne" id="note-sterne"></span><span id="note-anzahl"></span></div>
+      </div>
+    </div>
+    <div class="freigabe" id="freigabe" hidden>
+      <p>Hier zeigen wir die neuesten Angaben direkt von Google. Beim Laden wird Ihre IP-Adresse an Google übertragen. <a href="datenschutz.html#google">Mehr dazu</a></p>
+      <button class="knopf" type="button" id="laden">Bewertungen laden</button>
+    </div>
+    <div class="leinwand" id="leinwand" hidden>
+      <div class="lauf" id="lauf" tabindex="0" role="region" aria-label="Kundenbewertungen von Google"></div>
+      <div class="leinwand-fuss"><button type="button" id="halt" aria-pressed="false">Anhalten</button><span id="quelle"></span><button type="button" id="aus">Google wieder ausschalten</button></div>
+    </div>
+    <div class="abgeben">
+      <a class="stern-link" id="schreiben" href="#" target="_blank" rel="noopener">
+        <span class="fuenf" aria-hidden="true"></span>
+        <span class="stern-text"><b>Waren wir bei Ihnen?</b> Bewertung auf Google schreiben</span>
+      </a>
+      <a class="leise" id="alle" href="#" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen</a>
     </div>
   </section>
 
   <section id="betrieb" class="betrieb" aria-labelledby="h-betrieb">
-    <h2 id="h-betrieb" class="satz">Zugesagte Termine halten wir ein. Das ist für uns selbstverständlich.</h2>
+    <h2 id="h-betrieb">Zugesagte Termine halten wir ein.</h2>
     <div class="betrieb-text">
-      <p>Wärmetec ist ein modernes Familienunternehmen aus Hasbergen. Inhaber Deniz Bilek und sein Team sind Ihr Installateur in Osnabrück und Umgebung, für Privathaushalte genauso wie für gewerbliche Gebäude. Sie bekommen saubere Arbeit zum fairen Preis.</p>
-      <ul>
-        <li>Kundenzufriedenheit an erster Stelle</li>
-        <li>Fachübergreifendes Expertenwissen</li>
-        <li>Jahrelange Erfahrung</li>
-        <li>Präzisionsarbeit</li>
-        <li>Zuverlässigkeit</li>
-      </ul>
+      <p>Wärmetec ist ein Familienunternehmen aus Hasbergen. Inhaber Deniz Bilek und sein Team arbeiten in Osnabrück und Umgebung, im Einfamilienhaus genauso wie im Gewerbe.</p>
+      <p>Sie bekommen saubere Arbeit zum fairen Preis und danach einen Ansprechpartner, der Ihre Anlage schon kennt.</p>
+      <p class="soziales" hidden></p>
     </div>
-  </section>
-
-  <section id="ablauf" class="ablauf kante" aria-labelledby="h-ablauf">
-    <h2 id="h-ablauf">So läuft es ab</h2>
-    <ol>
-      <li><h3>Sie rufen an</h3><p>Oder Sie schreiben uns eine E-Mail. Sagen Sie kurz, worum es geht.</p></li>
-      <li><h3>Wir kommen vorbei</h3><p>Wir sehen uns die Gegebenheiten bei Ihnen an und beraten Sie ausführlich.</p></li>
-      <li><h3>Wir bauen ein</h3><p>Zum zugesagten Termin. Danach bleiben wir Ihr Ansprechpartner für die Wartung.</p></li>
+    <ol class="ablauf" aria-label="So läuft es ab">
+      <li><h3>Anrufen</h3><p>Oder eine E-Mail schreiben. Sagen Sie kurz, worum es geht.</p></li>
+      <li><h3>Ansehen</h3><p>Wir kommen vorbei, prüfen die Gegebenheiten und beraten Sie.</p></li>
+      <li><h3>Einbauen</h3><p>Zum zugesagten Termin. Die Wartung übernehmen wir auch danach.</p></li>
     </ol>
   </section>
 
-  <section id="kontakt" class="kontakt kante" aria-labelledby="h-kontakt">
-    <h2 id="h-kontakt">Sie haben Fragen oder brauchen eine Beratung? Rufen Sie uns an</h2>
-    <a class="nummer" href="tel:+4915773613835">0157 736 138 35</a>
-    <div class="kontakt-daten">
-      <p><a href="mailto:info@waermetec.com">info@waermetec.com</a></p>
-      <address>Wärmetec<br>Feldstraße 10<br>49205 Hasbergen</address>
-      <p><span class="todo">[TODO: Bürozeiten und 24-h-Notdienst vom Kunden bestätigen lassen]</span></p>
+  <section id="kontakt" class="kontakt" aria-labelledby="h-kontakt">
+    <div class="kontakt-ruf">
+      <h2 id="h-kontakt">Rufen Sie uns an</h2>
+      <a class="nummer" href="tel:+4915773613835">0157 736 138 35</a>
+      <a class="mail" href="mailto:info@waermetec.com">info@waermetec.com</a>
     </div>
-    <a class="karte" href="https://www.google.com/maps/search/?api=1&amp;query=W%C3%A4rmetec%2C%20Feldstra%C3%9Fe%2010%2C%2049205%20Hasbergen" rel="noopener" aria-label="Wärmetec, Feldstraße 10, 49205 Hasbergen in Google Maps öffnen">
-      <img src="assets/img/karte.svg" width="1400" height="800" loading="lazy" alt="Karte von Hasbergen, der Standort Feldstraße 10 ist markiert">
-      <span class="karte-knopf" aria-hidden="true">In Google Maps öffnen</span>
-    </a>
-    <p class="karte-quelle">Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a></p>
+    <div class="ort">
+      <a class="karte" href="https://www.google.com/maps/dir/?api=1&amp;destination=W%C3%A4rmetec%2C%20Feldstra%C3%9Fe%2010%2C%2049205%20Hasbergen" target="_blank" rel="noopener" aria-label="Route zu Wärmetec in Google Maps öffnen"><img src="assets/img/karte.svg" width="1400" height="800" loading="lazy" alt="Karte von Hasbergen mit markiertem Standort Feldstraße 10"></a>
+      <div class="ort-text">
+        <address>Wärmetec<br>Feldstraße 10<br>49205 Hasbergen</address>
+        <a class="knopf hell" href="https://www.google.com/maps/dir/?api=1&amp;destination=W%C3%A4rmetec%2C%20Feldstra%C3%9Fe%2010%2C%2049205%20Hasbergen" target="_blank" rel="noopener">Route in Google Maps</a>
+        <p class="soziales" hidden></p>
+        <small>Karte: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a></small>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer class="fuss kante">
-  <p>© Wärmetec · Feldstraße 10 · 49205 Hasbergen</p>
-  <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="lizenzen.html">Lizenzen</a></p>
-</footer>
+<footer class="fuss">
+  <p>Wärmetec, Feldstraße 10, 49205 Hasbergen</p>
+  <p><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="lizenzen.html">Lizenzen</a></p>
+<p style="flex-basis:100%;width:100%;grid-column:1/-1;margin:0;font-size:14px">Entwurf von JAGA Global, noch nicht freigegeben</p></footer>
+<nav class="daumen" aria-label="Schnellkontakt"><a href="tel:+4915773613835">Anrufen</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=W%C3%A4rmetec%2C%20Feldstra%C3%9Fe%2010%2C%2049205%20Hasbergen" target="_blank" rel="noopener">Route</a></nav>
 
-<script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script><script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/vendor/SplitText.min.js"></script><script src="assets/gl.js"></script>
-<script src="wow.js"></script>
-<script src="main.js"></script>
-<p style="position:fixed;left:0;right:0;bottom:0;z-index:9999;margin:0;padding:4px 10px;text-align:center;background:#0b1220e6;color:#eef0f3;font:600 12px/1.3 system-ui,sans-serif">Entwurf von JAGA Global · noch nicht freigegeben</p>
+<script src="einstellungen.js"></script><script src="main.js"></script><script src="bewertungen.js"></script>
 </body>
 </html>
