@@ -7,6 +7,7 @@
     'Bad und Wasser': ['Neues Bad', 'Altersgerechter Umbau', 'Armatur oder Leitung', sonst],
     'Lüftung': ['Fürs ganze Haus', 'Für einzelne Räume', 'Wartung', sonst],
     'Gasleitung': ['Prüfen lassen', sonst],
+    'Etwas anderes': ['Frage zu einem laufenden Auftrag', 'Allgemeine Frage'],
   };
   const wahl = {}; let i = 0; f.hidden = false; document.getElementById('anfrage-ohne').hidden = true; $('.per-wa').hidden = !E.whatsapp;
   const felder = () => Object.fromEntries(['name', 'erreichbar', 'ort', 'text'].map(n => [n, f.elements[n].value.trim()]));

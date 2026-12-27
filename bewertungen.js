@@ -69,6 +69,4 @@
     zeige({ note: 4.5, anzahl: 'Musterzahl', quelle: 'Vorschau mit Mustertexten', liste: M.map((text, i) => ({ sterne: i === 3 ? 4 : 5, text, name: 'Musterkunde ' + (i + 1), wann: 'Musterdatum' })) });
   } else if (googleKey && placeId) { if (gemerkt()) vonGoogle(); else { $('freigabe').hidden = false; $('laden').onclick = vonGoogle; } }
 
-  // Die Sterne füllen sich einmal, wenn sie ins Bild kommen
-  const f = document.querySelector('.fuenf'); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { f.classList.add('voll'); o.disconnect(); } }, { threshold: 1 }).observe(f);
 })();
