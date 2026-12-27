@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://maps.googleapis.com; connect-src 'self' wss://api.elevenlabs.io https://*.googleapis.com; img-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://*.googleusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wärmetec Hasbergen: Heizung, Bad und Lüftung bei Osnabrück</title>
 <meta name="description" content="Wärmetec aus Hasbergen baut Heizungen, Bäder und Lüftungen ein und wartet sie. Für Privathaushalte und Gewerbe in Osnabrück und Umgebung. Telefon 0157 736 138 35.">
 <meta name="theme-color" content="#ffffff">
@@ -166,7 +166,7 @@
     <div class="kontakt-ruf">
       <h2 id="h-kontakt">Rufen Sie uns an</h2>
       <a class="nummer" href="tel:+4915773613835">0157 736 138 35</a>
-      <div class="wege"><a data-wa target="_blank" rel="noopener" hidden>WhatsApp schreiben</a><a href="mailto:info@waermetec.com">info@waermetec.com</a><a href="#anfrage">Anfrage zusammenklicken</a></div>
+      <div class="wege"><a data-wa target="_blank" rel="noopener" hidden>WhatsApp schreiben</a><a href="mailto:info@waermetec.com">info@waermetec.com</a><a href="#anfrage">Anfrage zusammenklicken</a><button type="button" data-chat hidden>KI-Assistent fragen</button></div>
     </div>
     <div class="ort">
       <a class="karte" href="https://www.google.com/maps/dir/?api=1&amp;destination=W%C3%A4rmetec%2C%20Feldstra%C3%9Fe%2010%2C%2049205%20Hasbergen" target="_blank" rel="noopener" aria-label="Route zu Wärmetec in Google Maps öffnen"><img src="assets/img/karte.svg" width="1400" height="800" loading="lazy" alt="Karte von Hasbergen mit markiertem Standort Feldstraße 10"></a>
@@ -184,8 +184,9 @@
   <p>Wärmetec, Feldstraße 10, 49205 Hasbergen</p>
   <p><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="lizenzen.html">Lizenzen</a></p>
 <p style="flex-basis:100%;width:100%;grid-column:1/-1;margin:0;font-size:14px">Entwurf von JAGA Global, noch nicht freigegeben</p></footer>
-<nav class="daumen" aria-label="Schnellkontakt"><a href="tel:+4915773613835">Anrufen</a><a href="#anfrage">Anfrage</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=W%C3%A4rmetec%2C%20Feldstra%C3%9Fe%2010%2C%2049205%20Hasbergen" target="_blank" rel="noopener">Route</a></nav>
+<nav class="daumen" aria-label="Schnellkontakt"><a href="tel:+4915773613835">Anrufen</a><a href="#anfrage">Anfrage</a><button type="button" data-chat hidden>Chat</button></nav>
+<button type="button" id="chat-auf" class="knopf chat-auf" data-chat hidden>Frage stellen</button>
 
-<script src="einstellungen.js"></script><script src="main.js"></script><script src="bewertungen.js"></script><script src="anfrage.js"></script>
+<script src="einstellungen.js"></script><script src="main.js"></script><script src="bewertungen.js"></script><script src="anfrage.js"></script><script src="chat.js"></script>
 </body>
 </html>
