@@ -7,48 +7,31 @@ knopf.addEventListener('click', () => menue(!navi.classList.contains('offen')));
 navi.addEventListener('click', e => { if (e.target.closest('a')) menue(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && navi.classList.contains('offen')) { menue(false); knopf.focus(); } });
 
-// Fahrt durch die Therme. Bildnamen: q00… (quer) und h00… (hoch), die Zahl ist die Stelle im gerenderten Film (0–95).
-const fahrt = document.querySelector('.fahrt'), buehne = fahrt.querySelector('.buehne'), leinwand = buehne.querySelector('canvas'), stift = leinwand.getContext('2d');
-const stand = buehne.querySelector('.stand'), tafeln = [...buehne.querySelectorAll('.tafel')];
-const FOLGE = { q: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 95], h: [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 95] };
-const WEG = [[0, 0], [.04, 1], [.28, 33], [.39, 48], [.53, 54], [.66, 69], [.79, 75], [.96, 95], [1, 95]]; // Scrollstand → Filmbild
-const hoch = matchMedia('(max-aspect-ratio: 1/1)'), zwei = n => String(n).padStart(2, '0');
-let art, bilder = {}, ziel = 0, jetzt = 0, zuletzt = '', laeuft = false;
-
-const filmstelle = p => { for (let i = 1; i < WEG.length; i++) if (p <= WEG[i][0]) { const [a, x] = WEG[i - 1], [b, y] = WEG[i]; return x + (y - x) * (p - a) / (b - a); } return 95; };
-function zeichne() {
-  const da = FOLGE[art].filter(n => bilder[art + n]); if (!da.length) return;
-  const f = filmstelle(jetzt), n = da.reduce((a, b) => Math.abs(b - f) < Math.abs(a - f) ? b : a), name = art + n;
-  if (name === zuletzt) return; zuletzt = name;
-  const b = bilder[name], cw = leinwand.width, ch = leinwand.height, s = Math.max(cw / b.naturalWidth, ch / b.naturalHeight), w = cw / s, h = ch / s;
-  stift.drawImage(b, (b.naturalWidth - w) * (art === 'q' ? .72 : .5), (b.naturalHeight - h) / 2, w, h, 0, 0, cw, ch);
-}
-function takt() {
-  const d = ziel - jetzt; jetzt = Math.abs(d) < .0004 ? ziel : jetzt + d * .16; zeichne();
-  if (jetzt !== ziel) requestAnimationFrame(takt); else laeuft = false;
-}
-function gescrollt() {
-  const r = fahrt.getBoundingClientRect(), oben = parseFloat(getComputedStyle(buehne).top) || 0;
-  ziel = Math.min(1, Math.max(0, (oben - r.top) / (r.height - buehne.offsetHeight)));
-  tafeln.forEach(t => t.classList.toggle('an', ziel >= +t.dataset.von && ziel <= +t.dataset.bis));
-  if (!laeuft) { laeuft = true; requestAnimationFrame(takt); }
-}
-// Erst grob über die ganze Strecke laden, dann die Lücken füllen: So stimmt die Bewegung auch auf langsamen Leitungen sofort
-function lade() {
-  const a = art, liste = FOLGE[a], reihe = [8, 4, 2, 1].flatMap((s, k) => liste.filter((_, i) => i % s === 0 && (!k || i % (s * 2)))); let i = 0;
-  const weiter = () => {
-    if (i >= reihe.length || a !== art) return; const n = reihe[i++]; if (bilder[a + n]) return weiter();
-    const b = new Image(); b.src = `assets/film/${a}${zwei(n)}.webp`; b.decode().then(() => { bilder[a + n] = b; zuletzt = ''; zeichne(); }, () => {}).then(weiter);
+// Fahrt durch die Therme: Scrollweg → Stelle t. Modell und Kamera stehen in assets/kessel.js. Ohne WebGL oder bei reduzierter Bewegung bleibt das Standbild.
+const fahrt = document.querySelector('.fahrt'), buehne = fahrt.querySelector('.buehne'), leinwand = buehne.querySelector('canvas'), tafeln = [...buehne.querySelectorAll('.tafel')], waerme = document.getElementById('waerme');
+const ohne3d = () => { document.documentElement.classList.add('ohne3d'); leinwand.hidden = true; const h = buehne.offsetHeight > buehne.offsetWidth ? 'hoch' : 'quer', p = buehne.querySelector('.stand'); p.querySelectorAll('source').forEach(s => s.remove()); p.querySelector('img').src = `assets/still/ruhig-${h}.webp`; tafeln.forEach((t, i) => t.classList.toggle('an', !i)); };
+const klemm = x => Math.min(1, Math.max(0, x)), stelle = () => { const r = fahrt.getBoundingClientRect(), oben = parseFloat(getComputedStyle(buehne).top) || 0; return klemm((oben - r.top) / Math.max(1, r.height - buehne.offsetHeight)); };
+const schrift = () => { const t = stelle(); tafeln.forEach(f => f.classList.toggle('an', t >= +f.dataset.von && t <= +f.dataset.bis)); };
+const lade = src => new Promise((ja, nein) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ja; s.onerror = nein; document.head.append(s); });
+async function dreiD() {
+  await Promise.all(['vendor/three.klassisch', 'therme', 'buehne', 'kessel'].map(n => lade(`assets/${n}.js`)));
+  const b = await Kessel(leinwand, { klein: matchMedia('(pointer: coarse)').matches }); if (!b) return ohne3d();
+  leinwand.addEventListener('webglcontextlost', ohne3d);
+  let t = stelle(), vorher = 0, uhr = 0, start = t > .02 ? 1 : .1, warm = .6, blick = [0, 0], hin = [0, 0];
+  b.zeichne = jetzt => {
+    const dt = Math.min(64, jetzt - (vorher || jetzt)); vorher = jetzt; uhr += dt / 1000; start = Math.min(1, start + dt / 3400 * (t > .01 ? 4 : 1));
+    const z = stelle(), nah = 1 - Math.exp(-dt / 110);
+    // Der Schnitt im Blitz wird nie überblendet: davor und dahinter gleitet die Kamera, dazwischen springt sie
+    t += (z - t) * nah; if (Math.abs(z - t) < .00003) t = z;
+    warm += ((waerme.value - 35) / 45 - warm) * (1 - Math.exp(-dt / 160)); for (const k of [0, 1]) blick[k] += (hin[k] - blick[k]) * (1 - Math.exp(-dt / 260));
+    b.stelle(t, uhr, blick, start, warm);
   };
-  for (let k = 0; k < 5; k++) weiter();
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hin = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; }, { passive: true });
+  b.groesse(); b.wecke(); window.waermetec3d = b;
 }
-function masse() {
-  const neu = hoch.matches ? 'h' : 'q', d = Math.min(devicePixelRatio, 2); leinwand.width = buehne.clientWidth * d; leinwand.height = buehne.clientHeight * d; zuletzt = '';
-  if (neu !== art) { art = neu; if (document.readyState === 'complete') lade(); else addEventListener('load', lade, { once: true }); }
-  gescrollt(); zeichne();
-}
-if (ruhig) { leinwand.remove(); tafeln[0].classList.add('an'); }
-else { addEventListener('scroll', gescrollt, { passive: true }); addEventListener('resize', masse); masse(); }
+waerme.addEventListener('input', () => { document.getElementById('grad').textContent = waerme.value + ' °C'; });
+if (ruhig) ohne3d();
+else { addEventListener('scroll', schrift, { passive: true }); addEventListener('resize', schrift); schrift(); const los = () => dreiD().catch(e => { console.warn('3D', e); ohne3d(); }); if (document.readyState === 'complete') los(); else addEventListener('load', los, { once: true }); }
 
 // TikTok und Instagram aus einstellungen.js
 const ZEICHEN = {

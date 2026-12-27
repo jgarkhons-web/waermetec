@@ -23,24 +23,33 @@
 <main id="main">
   <section class="fahrt" aria-labelledby="titel">
     <div class="buehne">
-      <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/film/h00.webp"><img class="stand" src="assets/film/q00.webp" width="1600" height="900" fetchpriority="high" alt="Weiße Brennwerttherme an einer verputzten Wand im Fensterlicht. Beim Scrollen hebt sich die Haube ab und die Technik im Inneren wird sichtbar."></picture>
+      <picture class="stand"><source media="(prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)" srcset="assets/still/ruhig-hoch.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/still/ruhig-quer.webp"><source media="(max-aspect-ratio: 1/1)" srcset="assets/still/start-hoch.webp"><img src="assets/still/start-quer.webp" width="1600" height="900" fetchpriority="high" alt="Brennwerttherme als 3D-Modell. Beim Scrollen zerlegt sie sich in ihre Einzelteile und baut sich wieder zusammen."></picture>
       <canvas aria-hidden="true"></canvas>
-      <div class="tafel auftakt" data-von="-1" data-bis=".13">
+      <div class="tafel auftakt an" data-von="-1" data-bis=".07">
         <h1 id="titel">Wir kennen Ihre Heizung von innen.</h1>
         <p>Wärmetec aus Hasbergen baut Heizungen, Bäder und Lüftungen ein und wartet sie. Für Osnabrück und Umgebung.</p>
         <a class="knopf" href="tel:+4915773613835">Jetzt anrufen</a>
       </div>
-      <div class="tafel" data-von=".34" data-bis=".55">
+      <div class="tafel unten" data-von=".275" data-bis=".365">
+        <h2>Jedes Teil muss passen</h2>
+        <p>Bleibt es kalt, liegt es oft an einem einzigen davon.</p>
+      </div>
+      <div class="tafel" data-von=".425" data-bis=".505">
         <h2>Hier entsteht die Wärme</h2>
-        <p>Hinter dem Deckel sitzen Brenner und Wärmetauscher. Setzen sich dort Ablagerungen fest, braucht die Heizung mehr Gas für dieselbe Wärme.</p>
+        <p>Das Heizwasser läuft durch die Rohrringe rund um die Flamme. Setzen sich dort Ablagerungen fest, braucht die Heizung mehr Gas.</p>
       </div>
-      <div class="tafel" data-von=".62" data-bis=".82">
-        <h2>Hier geht sie ins Haus</h2>
-        <p>Die Pumpe schickt das Heizwasser zu den Heizkörpern. Der Block daneben, der Plattenwärmetauscher, macht das Wasser für die Dusche warm.</p>
+      <div class="tafel" data-von=".56" data-bis=".64">
+        <h2>Hier wird Ihr Duschwasser warm</h2>
+        <p>Heizwasser und Trinkwasser fließen Platte an Platte vorbei und mischen sich nie.</p>
       </div>
-      <div class="tafel" data-von=".91" data-bis="2">
+      <div class="tafel" data-von=".675" data-bis=".77">
+        <h2>Hier geht die Wärme ins Haus</h2>
+        <p>Das kleine Rad der Pumpe schickt das Wasser durch alle Heizkörper.</p>
+      </div>
+      <div class="tafel" data-von=".935" data-bis="2">
         <h2>Sie drehen nur am Regler</h2>
-        <p>Um den Rest kümmern wir uns: Einbau, Wartung und Hilfe, wenn etwas ausfällt.</p>
+        <p>Probieren Sie es aus. Um den Rest kümmern wir uns: Einbau, Wartung und Hilfe, wenn etwas ausfällt.</p>
+        <label class="regler"><span>Temperatur</span><output id="grad">62 °C</output><input id="waerme" type="range" min="35" max="80" value="62"></label>
       </div>
     </div>
   </section>
