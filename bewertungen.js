@@ -19,13 +19,13 @@
     wer.append(name, el('span', '', b.wann)); f.append(wer); a.append(f); return a;
   }
   function zeige({ note, anzahl, liste, quelle }) {
-    $('freigabe').hidden = true;
+    $('freigabe').hidden = true; $('bewertungen').classList.toggle('voll', !!note || !!liste.length);
     if (note) {
       $('note-zahl').textContent = note.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); $('note-sterne').replaceWith(Object.assign(sterne(note), { id: 'note-sterne' }));
       $('note-anzahl').textContent = typeof anzahl === 'string' ? anzahl : anzahl === 1 ? '1 Bewertung' : anzahl.toLocaleString('de-DE') + ' Bewertungen'; $('note').hidden = false;
     }
     $('quelle').textContent = quelle; $('lauf').replaceChildren(...liste.map(karte)); $('leinwand').hidden = !liste.length; $('aus').hidden = !googleKey;
-    if (liste.length) laufen(liste);
+    if (liste.length) { $('h-bewertungen').textContent = 'Das sagen Kunden über uns'; laufen(liste); }
   }
   // Ruhiger Lauf: Die Reihe wird für die Endlosschleife kopiert. Maus, Finger, Tastaturfokus oder der Knopf halten sie an.
   let bild = 0;

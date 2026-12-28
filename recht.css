@@ -1,4 +1,11 @@
 @font-face{font-family:Schibsted;src:url(assets/fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
-body{background:#fff;color:#121212;font:18px/1.65 Schibsted,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:64px 24px 96px;overflow-wrap:anywhere;border-top:0}
-h1,h2{letter-spacing:-.03em;line-height:1.1}h1{font-size:clamp(36px,6vw,60px)}h2{margin-top:44px;font-size:23px;letter-spacing:-.02em}a{color:#9d0f14}:focus-visible{outline:3px solid #1259c3;outline-offset:3px}
+*{box-sizing:border-box}:root{--rand:clamp(20px,5vw,88px)}
+body{background:#fff;color:#121212;font:18px/1.6 Schibsted,system-ui,sans-serif;margin:0;min-height:100vh;display:flex;flex-direction:column}
+.kopf{display:flex;align-items:stretch;justify-content:space-between;height:76px;padding-left:var(--rand);border-bottom:1px solid #d5d2cc}.marke{display:flex;align-items:center}.marke img{display:block;height:46px;width:auto}
+.kopf-ruf{display:flex;align-items:center;padding:0 var(--rand) 0 28px;background:#c4161c;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}.kopf-ruf:hover{background:#9d0f14}
+main{flex:1;width:100%;padding:clamp(48px,7vw,112px) var(--rand) clamp(72px,8vw,128px);overflow-wrap:anywhere}main>*{max-width:68ch}
+h1,h2{letter-spacing:-.03em;line-height:1.05;text-wrap:balance}h1{margin:0 0 .6em;max-width:16ch;font-size:clamp(38px,6vw,92px)}h2{margin:48px 0 12px;font-size:clamp(23px,1.9vw,30px);letter-spacing:-.02em}
+a{color:#9d0f14;text-underline-offset:.2em}a[href^=tel]{white-space:nowrap}:focus-visible{outline:3px solid #1259c3;outline-offset:3px}
+.fuss{background:#121212;color:#c9c6c1;padding:32px var(--rand);display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;font-size:16px}.fuss p{margin:0;align-self:center}.fuss a{display:inline-block;padding:10px 0;margin-right:28px;color:inherit}.fuss :focus-visible{outline-color:#fff}
 .todo{background:#fff1bf;color:#4a3000;outline:2px dashed #8a5a00;padding:1px 6px;font-weight:600}
+@media (max-width:820px){.kopf{height:64px}.marke img{height:38px}}@media (max-width:420px){.marke img{height:30px}.kopf-ruf{padding-left:16px;font-size:16px}}

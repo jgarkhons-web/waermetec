@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Bilek;Deniz;;;
+FN:Wärmetec
+ORG:Wärmetec
+TEL;TYPE=WORK,CELL:+4915773613835
+EMAIL;TYPE=WORK:info@waermetec.com
+ADR;TYPE=WORK:;;Feldstraße 10;Hasbergen;;49205;Deutschland
+NOTE:Heizung\, Bad und Lüftung
+END:VCARD

@@ -30,7 +30,7 @@ async function dreiD() {
   b.groesse(); b.wecke(); window.waermetec3d = b;
 }
 waerme.addEventListener('input', () => { document.getElementById('grad').textContent = waerme.value + ' °C'; });
-if (ruhig) ohne3d();
+if (ruhig || navigator.connection?.saveData) ohne3d(); // auch im Datensparmodus: rund 0,9 MB weniger
 else { addEventListener('scroll', schrift, { passive: true }); addEventListener('resize', schrift); schrift(); const los = () => dreiD().catch(e => { console.warn('3D', e); ohne3d(); }); if (document.readyState === 'complete') los(); else addEventListener('load', los, { once: true }); }
 
 // TikTok und Instagram aus einstellungen.js
