@@ -8,10 +8,10 @@ navi.addEventListener('click', e => { if (e.target.closest('a')) menue(false); }
 addEventListener('keydown', e => { if (e.key === 'Escape' && navi.classList.contains('offen')) { menue(false); knopf.focus(); } });
 
 // Fahrt durch die Therme: Scrollweg → Stelle t. Modell und Kamera stehen in assets/kessel.js. Ohne WebGL oder bei reduzierter Bewegung bleibt das Standbild.
-const fahrt = document.querySelector('.fahrt'), buehne = fahrt.querySelector('.buehne'), leinwand = buehne.querySelector('canvas'), tafeln = [...buehne.querySelectorAll('.tafel')], waerme = document.getElementById('waerme');
+const fahrt = document.querySelector('.fahrt'), buehne = fahrt.querySelector('.buehne'), leinwand = buehne.querySelector('canvas'), tafeln = [...buehne.querySelectorAll('.tafel')], weiter = buehne.querySelector('.weiter'), waerme = document.getElementById('waerme');
 const ohne3d = () => { document.documentElement.classList.add('ohne3d'); leinwand.hidden = true; const h = buehne.offsetHeight > buehne.offsetWidth ? 'hoch' : 'quer', p = buehne.querySelector('.stand'); p.querySelectorAll('source').forEach(s => s.remove()); p.querySelector('img').src = `assets/still/ruhig-${h}.webp`; tafeln.forEach((t, i) => t.classList.toggle('an', !i)); };
 const klemm = x => Math.min(1, Math.max(0, x)), stelle = () => { const r = fahrt.getBoundingClientRect(), oben = parseFloat(getComputedStyle(buehne).top) || 0; return klemm((oben - r.top) / Math.max(1, r.height - buehne.offsetHeight)); };
-const schrift = () => { const t = stelle(); tafeln.forEach(f => f.classList.toggle('an', t >= +f.dataset.von && t <= +f.dataset.bis)); };
+const schrift = () => { const t = stelle(); tafeln.forEach(f => f.classList.toggle('an', t >= +f.dataset.von && t <= +f.dataset.bis)); weiter.classList.toggle('an', t > .08 && t < .92); };
 const lade = src => new Promise((ja, nein) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ja; s.onerror = nein; document.head.append(s); });
 async function dreiD() {
   await Promise.all(['vendor/three.klassisch', 'therme', 'buehne', 'kessel'].map(n => lade(`assets/${n}.js`)));
@@ -32,6 +32,15 @@ async function dreiD() {
 waerme.addEventListener('input', () => { document.getElementById('grad').textContent = waerme.value + ' °C'; });
 if (ruhig || navigator.connection?.saveData) ohne3d(); // auch im Datensparmodus: rund 0,9 MB weniger
 else { addEventListener('scroll', schrift, { passive: true }); addEventListener('resize', schrift); schrift(); const los = () => dreiD().catch(e => { console.warn('3D', e); ohne3d(); }); if (document.readyState === 'complete') los(); else addEventListener('load', los, { once: true }); }
+
+// Links innerhalb der Seite: Liegt mehr als ein Bildschirm der Fahrt dazwischen, direkt springen statt hindurchzurollen
+let klick = 0; const direkt = () => { const h = document.documentElement; h.style.scrollBehavior = 'auto'; setTimeout(() => { h.style.scrollBehavior = ''; }, 150); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), ziel = a && document.getElementById(a.hash.slice(1)); if (!ziel) return; klick = performance.now();
+  const von = scrollY, nach = von + ziel.getBoundingClientRect().top, oben = von + fahrt.getBoundingClientRect().top, weg = Math.min(Math.max(von, nach), oben + fahrt.offsetHeight) - Math.max(Math.min(von, nach), oben);
+  if (weg > innerHeight * 1.5) direkt();
+}, true);
+addEventListener('popstate', () => { if (performance.now() - klick > 300) direkt(); }); // Zurück-Taste. Manche Browser melden auch Klicks auf Sprunglinks als popstate
 
 // TikTok und Instagram aus einstellungen.js
 const ZEICHEN = {
