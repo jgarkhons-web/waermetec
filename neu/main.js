@@ -139,10 +139,11 @@ $$('form.planer').forEach(f => {
 $$('.modell').forEach(k => {
   const lade = src => new Promise((ja, nein) => { const s = document.createElement('script'); s.src = src; s.onload = ja; s.onerror = nein; document.head.append(s); });
   const knoepfe = $$('[data-teil]', k), abend = k.querySelector('.abend'), text = k.querySelector('.mtext'); let haus, fokus = k.dataset.fokus;
-  const zeig = (f = fokus) => { fokus = f; const an = abend.ariaPressed === 'true'; knoepfe.forEach(b => { const ja = b.dataset.teil === f; b.setAttribute('aria-pressed', ja); if (ja) text.textContent = an ? b.dataset.abend : b.dataset.tag; }); k.classList.toggle('dunkel', an); haus?.abend(an); haus?.zeig(f); };
+  const zeig = (f = fokus) => { fokus = f; const an = abend.ariaPressed === 'true'; knoepfe.forEach(b => { const ja = b.dataset.teil === f; b.setAttribute('aria-pressed', ja); if (ja) text.textContent = an ? b.dataset.abend : b.dataset.tag; }); k.classList.toggle('dunkel', an); haus?.abend(an); haus?.zeig(f);
+    if (!haus) { k.querySelector('img').src = `assets/foto/3d-${f}.webp`; k.querySelector('source').srcset = `assets/foto/m-3d-${f}.webp`; } };
   knoepfe.forEach(b => b.onclick = () => zeig(b.dataset.teil)); abend.onclick = () => { abend.setAttribute('aria-pressed', abend.ariaPressed !== 'true'); zeig(); }; k.addEventListener('teil', e => zeig(e.detail));
   const nah = new IntersectionObserver(async l => {
     if (!l.some(e => e.isIntersecting)) return; nah.disconnect();
-    try { await lade('haus3d.js'); haus = await haus3d(k); zeig(); k.classList.add('bereit'); } catch { k.querySelector('canvas').remove(); }
+    try { await lade('haus3d.js'); haus = await haus3d(k, fokus); zeig(); k.classList.add('bereit'); } catch { k.querySelector('canvas').remove(); }
   }, { rootMargin: '500px' }); nah.observe(k);
 });

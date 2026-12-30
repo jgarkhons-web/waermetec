@@ -90,9 +90,9 @@ footer:not(blockquote *){background:var(--schwarz);color:#c9c6c1}.fuss{display:g
 table,tbody,tr,td,th{display:block}thead{display:none}tr{padding:16px 0;border-bottom:1px solid var(--linie)}th,td{padding:4px 0;border:0}td::before{content:attr(data-t) ": ";font-weight:700;color:var(--schwarz)}tbody th{font-size:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-.modell .buehne{position:relative;aspect-ratio:5/3;max-height:760px;width:100%;overflow:hidden;background:linear-gradient(#cfe2ee,#f3efe8)}
+.modell .buehne{position:relative;aspect-ratio:5/3;max-height:min(760px,90svh);width:100%;overflow:hidden;background:linear-gradient(#cfe2ee,#f3efe8)}
 .modell .buehne::before{content:"";position:absolute;inset:0;background:linear-gradient(#141c2e,#33405a);opacity:0;transition:opacity .8s}.modell.dunkel .buehne::before{opacity:1}
-.modell .buehne>*{position:absolute;inset:0;width:100%;height:100%}.modell .buehne>img{object-fit:cover;transition:opacity .5s}.modell.bereit .buehne>img{opacity:0}
+.modell .buehne :is(canvas,img){position:absolute;inset:0;width:100%;height:100%}.modell .buehne img{object-fit:cover}
 .modell canvas{opacity:0;transition:opacity .5s;cursor:grab;touch-action:pan-y}.modell canvas:active{cursor:grabbing}.modell.bereit canvas{opacity:1}
 .modell canvas:focus-visible{outline-offset:-4px}
 .mwahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.mwahl button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid var(--linie);background:#fff;color:var(--schwarz);font-weight:700;transition:background .2s,color .2s}.mwahl button:hover{border-color:var(--rot);color:var(--rot)}.mwahl [aria-pressed=true]{background:var(--rot);border-color:var(--rot);color:#fff!important}.mwahl .abend{margin-left:auto}.mwahl .abend[aria-pressed=true]{background:var(--schwarz);border-color:var(--schwarz)}
@@ -133,3 +133,7 @@ body{overflow-wrap:break-word}.platz,.recht{overflow-wrap:anywhere}
 .inhaber{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:56px;align-items:center}.portrait{aspect-ratio:4/5;align-content:center;gap:16px;background:var(--putz)}.portrait>.ic{width:96px;height:96px;stroke-width:1;color:var(--linie)}
 @media (max-width:1000px){.blick,.inhaber{grid-template-columns:1fr;gap:28px}.blick>img{height:300px}.portrait{aspect-ratio:4/3}}
 @media (max-width:700px){.weit{columns:1}}
+/* Handy: Startbild bleibt über der Leiste „Anrufen/WhatsApp“, Portfolio zweispaltig, Knöpfe einzeilig */
+@media (max-width:700px){.held{min-height:min(680px,calc(100svh - 192px))}.mwahl button{padding:0 4px;white-space:nowrap}.wand:not(.weit){columns:2;column-gap:12px}.wand:not(.weit) button{margin-bottom:12px}.wand:not(.weit)>.leer{margin-bottom:12px;min-height:140px;padding:8px}}
+/* Seitenwechsel blenden weich über, wo der Browser es kann */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
