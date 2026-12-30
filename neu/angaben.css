@@ -1,0 +1,4 @@
+.angabe{display:grid;gap:14px;max-width:760px;margin-inline:auto;padding-block:28px;border-bottom:1px solid var(--linie)}.angabe:last-child{border:0}.angabe .felder{width:100%}.angabe .knopf{justify-self:start}
+.fragwahl{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 22px}.fragwahl legend{padding:0 0 8px}.angabe .ja{min-height:32px;font-weight:400;cursor:pointer}.fragwahl .ja{grid-auto-flow:column}.fertigtext{width:100%;padding:14px;font:inherit}
+.fragwahl input,.angabe .ja input{width:22px;min-height:0;height:22px;padding:0;flex:none}
+.schnell{display:none!important}
